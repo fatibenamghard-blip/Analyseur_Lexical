@@ -1,20 +1,19 @@
 def condition(symbole):
     """Transforme un symbole du JSON en test Python."""
-    if isinstance(symbole, list):           # liste de caractères
+    if isinstance(symbole, list):           
         return f"c in {symbole!r}"
     if symbole == "lettre":
         return "c.isalpha()"
     if symbole == "chiffre":
         return "c.isdigit()"
-    return f"c == {symbole!r}"              # caractère simple : =, !
-
+    return f"c == {symbole!r}"             
 
 def generer_etat(auto, etat):
     """Retourne le code (sous forme de texte) correspondant à un état."""
     lignes = [f"if etat == {etat!r}:"]
     trans = [t for t in auto.transitions if t["de"] == etat]
 
-    if not trans:                           # état sans transition sortante
+    if not trans:                          
         lignes.append("    break")
         return "\n".join(lignes)
 
