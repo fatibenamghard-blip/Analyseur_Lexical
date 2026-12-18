@@ -1,0 +1,30 @@
+{
+  "etats": ["q0", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"],
+  "etat_initial": "q0",
+  "etats_finaux": {
+    "q1": "IDENTIFIANT",
+    "q2": "NOMBRE",
+    "q3": "OPERATEUR_ARITH",
+    "q4": "SEPARATEUR",
+    "q5": "COMPARAISON",
+    "q6": "COMPARAISON",
+    "q7": "AFFECTATION"
+  },
+  "transitions": [
+    {"de": "q0", "symbole": "lettre", "vers": "q1"},
+    {"de": "q0", "symbole": "chiffre", "vers": "q2"},
+    {"de": "q0", "symbole": ["+", "-", "*", "/"], "vers": "q3"},
+    {"de": "q0", "symbole": ["(", ")", "{", "}", ";", ","], "vers": "q4"},
+    {"de": "q0", "symbole": ["<", ">"], "vers": "q5"},
+    {"de": "q0", "symbole": "=", "vers": "q7"},
+    {"de": "q0", "symbole": "!", "vers": "q8"},
+
+    {"de": "q1", "symbole": "lettre", "vers": "q1"},
+    {"de": "q1", "symbole": "chiffre", "vers": "q1"},
+    {"de": "q2", "symbole": "chiffre", "vers": "q2"},
+
+    {"de": "q5", "symbole": "=", "vers": "q6"},
+    {"de": "q7", "symbole": "=", "vers": "q6"},
+    {"de": "q8", "symbole": "=", "vers": "q6"}
+  ]
+}
